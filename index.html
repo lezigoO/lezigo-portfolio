@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Rajan Prajapati — Independent Web Developer & Digital Solutions</title>
+
+    <meta
+      name="description"
+      content="Independent Web Developer & Digital Solutions. I design and build modern, responsive websites and web applications that help businesses stand out."
+    />
+
+    <meta name="theme-color" content="#7C3AED" />
+
+    <meta
+      property="og:title"
+      content="Rajan Prajapati — Independent Web Developer & Digital Solutions"
+    />
+
+    <meta
+      property="og:description"
+      content="Digital Experiences. Designed to Make an Impact."
+    />
+
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-[#FAF9FF] text-[#19152B] antialiased selection:bg-[#7C3AED] selection:text-white">
+
+    <!-- Netlify Forms Detection -->
+    <form
+      name="contact"
+      method="POST"
+      data-netlify="true"
+      data-netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="hidden" name="form-name" value="contact" />
+
+      <input type="text" name="name" />
+
+      <input type="email" name="email" />
+
+      <select name="projectType">
+        <option value="Business Website">Business Website</option>
+        <option value="Portfolio Website">Portfolio Website</option>
+        <option value="Landing Page">Landing Page</option>
+        <option value="E-commerce Website">E-commerce Website</option>
+        <option value="Website Redesign">Website Redesign</option>
+        <option value="Web Application">Web Application</option>
+      </select>
+
+      <textarea name="message"></textarea>
+
+      <input type="text" name="bot-field" />
+    </form>
+
+    <!-- React Application -->
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.tsx"></script>
+
+  </body>
+</html>
