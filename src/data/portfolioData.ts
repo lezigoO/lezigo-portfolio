@@ -1,3 +1,4 @@
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -99,11 +100,11 @@ export const PROJECTS: ProjectItem[] = [
     category: 'EdTech Platform',
     type: 'Live Project',
     description:
-      'A government examination preparation platform built to help aspirants access structured resources and practice smoothly.',
+      'A government exam preparation platform offering structured study resources, topic-wise learning and mock tests for competitive exam aspirants.',
     fullDescription:
-      'LeziGov is a live web platform tailored for government exam preparation. It focuses on clean information architecture, responsive study layouts, and straightforward navigation so learners can focus on preparation without clutter.',
-    techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite'],
-    liveUrl: 'https://newlezigov.netlify.app/',
+      'LeziGov is a live government examination preparation platform built to make learning resources easier to access and use. It brings together organized exam categories, subjects, topics, study materials, mock tests and educational updates in a responsive learning experience. The platform also includes an administration system for managing educational content.',
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    liveUrl: 'https://lezigov.com/',
     githubUrl: 'https://github.com/leziRajan/NewLeziGov',
     accent: 'from-violet-600 to-indigo-600',
     mockupType: 'lezigov',

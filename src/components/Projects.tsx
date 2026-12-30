@@ -13,6 +13,7 @@ function ProjectMockup({ project }: { project: ProjectItem }) {
           <span className="w-2.5 h-2.5 rounded-full bg-white/40" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          
         </div>
         <span
           className={`text-[11px] font-bold px-3 py-1 rounded-full ${

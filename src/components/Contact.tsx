@@ -1,14 +1,13 @@
-
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import {
   Send,
   Github,
   Mail,
-  Linkedin,
-  MessageCircle,
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
+
+const CONTACT_EMAIL = 'hello.lezigo@gmail.com';
 
 export function Contact() {
   const [name, setName] = useState('');
@@ -54,10 +53,14 @@ export function Contact() {
     } catch {
       setStatus('error');
       setErrorMsg(
-        'Your message could not be sent. Please email hello.lezigo@gmail.com directly.'
+        `Your message could not be sent. Please email ${CONTACT_EMAIL} directly.`
       );
     }
   };
+
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    CONTACT_EMAIL
+  )}&su=${encodeURIComponent('Project Enquiry - LeziGo Portfolio')}`;
 
   return (
     <section id="contact" className="py-24 sm:py-28 bg-white">
@@ -96,7 +99,9 @@ export function Contact() {
               </a>
 
               <a
-                href="mailto:hello.lezigo@gmail.com"
+                href={gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#FAF9FF] border border-purple-100 hover:border-[#7C3AED] transition-colors"
               >
                 <div className="w-10 h-10 rounded-xl bg-[#F3E8FF] text-[#7C3AED] flex items-center justify-center">
@@ -105,7 +110,7 @@ export function Contact() {
                 <div>
                   <p className="text-xs font-semibold text-[#5B21B6]">Email</p>
                   <p className="text-sm font-bold text-[#19152B]">
-                    hello.lezigo@gmail.com
+                    {CONTACT_EMAIL}
                   </p>
                 </div>
               </a>
@@ -132,10 +137,7 @@ export function Contact() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block text-sm font-semibold text-[#19152B] mb-2"
-                  >
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-[#19152B] mb-2">
                     Your Name
                   </label>
                   <input
@@ -152,10 +154,7 @@ export function Contact() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block text-sm font-semibold text-[#19152B] mb-2"
-                  >
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-[#19152B] mb-2">
                     Email Address
                   </label>
                   <input
@@ -173,10 +172,7 @@ export function Contact() {
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-type"
-                  className="block text-sm font-semibold text-[#19152B] mb-2"
-                >
+                <label htmlFor="contact-type" className="block text-sm font-semibold text-[#19152B] mb-2">
                   Project Type
                 </label>
                 <select
@@ -196,10 +192,7 @@ export function Contact() {
               </div>
 
               <div>
-                <label
-                  htmlFor="contact-message"
-                  className="block text-sm font-semibold text-[#19152B] mb-2"
-                >
+                <label htmlFor="contact-message" className="block text-sm font-semibold text-[#19152B] mb-2">
                   Project Details
                 </label>
                 <textarea
@@ -216,24 +209,16 @@ export function Contact() {
               </div>
 
               {status === 'error' && (
-                <div
-                  role="alert"
-                  className="flex items-center gap-2 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"
-                >
+                <div role="alert" className="flex items-center gap-2 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {status === 'success' && (
-                <div
-                  role="status"
-                  className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm"
-                >
+                <div role="status" className="flex items-center gap-2 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>
-                    Thank you! Your message has been submitted successfully.
-                  </span>
+                  <span>Thank you! Your message has been submitted successfully.</span>
                 </div>
               )}
 
